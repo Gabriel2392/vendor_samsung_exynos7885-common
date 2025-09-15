@@ -7,7 +7,7 @@ soong_namespace {
                 "device/samsung/exynos7885-common",
                 "hardware/samsung",
                 "hardware/samsung_slsi-linaro/exynos",
-                "hardware/samsung_slsi-linaro/graphics",
+//                "hardware/samsung_slsi-linaro/graphics",
 	],
 }
 
@@ -20,17 +20,175 @@ cc_prebuilt_library_shared {
 	target: {
 		android_arm: {
 			srcs: ["proprietary/vendor/lib/egl/libGLES_mali.so"],
-			shared_libs: ["liblog", "libz", "libnativewindow", "libm", "libc", "libdl", "libion_exynos", "libc++", ],
+			shared_libs: ["liblog", "libz", "libnativewindow", "libm", "libc", "libdl", "libion_exynos-v35", "libc++", ],
 		},
 		android_arm64: {
 			srcs: ["proprietary/vendor/lib64/egl/libGLES_mali.so"],
-			shared_libs: ["liblog", "libz", "libnativewindow", "libm", "libc", "libdl", "libion_exynos", "libc++", ],
+			shared_libs: ["liblog", "libz", "libnativewindow", "libm", "libc", "libdl", "libion_exynos-v35", "libc++", ],
 		},
 	},
 	compile_multilib: "both",
 	relative_install_path: "egl",
 	prefer: true,
 	soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+        name: "gralloc.exynos7884B",
+        owner: "samsung",
+        strip: {
+                none: true,
+        },
+        target: {
+                android_arm: {
+                        srcs: ["proprietary/vendor/lib/hw/gralloc.exynos7884B.so"],
+                        shared_libs: ["libshim_gralloc", "libhardware", "liblog", "libcutils", "libGLESv1_CM", "libion_exynos-v35", "libsync", "libutils", "libnativewindow", "libc++", "libc", "libm", "libdl", ],
+                },
+                android_arm64: {
+                        srcs: ["proprietary/vendor/lib64/hw/gralloc.exynos7884B.so"],
+                        shared_libs: ["libhardware", "liblog", "libcutils", "libGLESv1_CM", "libion_exynos-v35", "libsync", "libutils", "libnativewindow", "libc++", "libc", "libm", "libdl", ],
+                },
+        },
+        compile_multilib: "both",
+        relative_install_path: "hw",
+        prefer: true,
+        check_elf_files: false,
+        soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+        name: "libion_exynos-v35",
+        owner: "samsung",
+        strip: {
+                none: true,
+        },
+        target: {
+                android_arm: {
+                        srcs: ["proprietary/vendor/lib/libion_exynos-v35.so"],
+                        shared_libs: ["liblog", "libion", "libc++", "libc", "libm", "libdl", ],
+                },
+                android_arm64: {
+                        srcs: ["proprietary/vendor/lib64/libion_exynos-v35.so"],
+                        shared_libs: ["liblog", "libion", "libc++", "libc", "libm", "libdl", ],
+                },
+        },
+        compile_multilib: "both",
+        prefer: true,
+        soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+        name: "libgiantmscl-v35",
+        owner: "samsung",
+        strip: {
+                none: true,
+        },
+        target: {
+                android_arm: {
+                        srcs: ["proprietary/vendor/lib/libgiantmscl-v35.so"],
+                        shared_libs: ["liblog", "libutils", "libcutils", "libion_exynos-v35", "libc++", "libc", "libm", "libdl", ],
+                },
+                android_arm64: {
+                        srcs: ["proprietary/vendor/lib64/libgiantmscl-v35.so"],
+                        shared_libs: ["liblog", "libutils", "libcutils", "libion_exynos-v35", "libc++", "libc", "libm", "libdl", ],
+                },
+        },
+        compile_multilib: "both",
+        prefer: true,
+        soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+        name: "libacryl-v35",
+        owner: "samsung",
+        strip: {
+                none: true,
+        },
+        target: {
+                android_arm: {
+                        srcs: ["proprietary/vendor/lib/libacryl-v35.so"],
+                        shared_libs: ["liblog", "libutils", "libcutils", "libion_exynos-v35", "libc++", "libc", "libm", "libdl", ],
+                },
+                android_arm64: {
+                        srcs: ["proprietary/vendor/lib64/libacryl-v35.so"],
+                        shared_libs: ["liblog", "libutils", "libcutils", "libion_exynos-v35", "libc++", "libc", "libm", "libdl", ],
+                },
+        },
+        compile_multilib: "both",
+        prefer: true,
+        soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+        name: "libhwjpeg-v35",
+        owner: "samsung",
+        strip: {
+                none: true,
+        },
+        target: {
+                android_arm: {
+                        srcs: ["proprietary/vendor/lib/libhwjpeg-v35.so"],
+                        shared_libs: ["liblog", "libutils", "libcutils", "libion_exynos-v35", "libgiantmscl-v35", "libacryl-v35", "libc++", "libc", "libm", "libdl", ],
+                },
+                android_arm64: {
+                        srcs: ["proprietary/vendor/lib64/libhwjpeg-v35.so"],
+                        shared_libs: ["liblog", "libutils", "libcutils", "libion_exynos-v35", "libgiantmscl-v35", "libacryl-v35", "libc++", "libc", "libm", "libdl", ],
+                },
+        },
+        compile_multilib: "both",
+        prefer: true,
+        soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+        name: "libdrmresource-v35",
+        owner: "samsung",
+        strip: {
+                none: true,
+        },
+        target: {
+                android_arm64: {
+                        srcs: ["proprietary/vendor/lib64/libdrmresource-v35.so"],
+                        shared_libs: ["libcutils", "libdrm", "liblog", "libutils", "libhardware", "libc++", "libc", "libm", "libdl", ],
+                },
+        },
+        compile_multilib: "64",
+        prefer: true,
+        soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+        name: "libexynosgraphicbuffer-v35",
+        owner: "samsung",
+        strip: {
+                none: true,
+        },
+        target: {
+                android_arm64: {
+                        srcs: ["proprietary/vendor/lib64/libexynosgraphicbuffer-v35.so"],
+                        shared_libs: ["libcutils", "liblog", "libhardware", "libgralloctypes", "libhidlbase", "libui", "android.hardware.graphics.allocator@2.0", "android.hardware.graphics.allocator@3.0", "android.hardware.graphics.allocator@4.0", "android.hardware.graphics.common@1.2", "android.hardware.graphics.mapper@2.0", "android.hardware.graphics.mapper@2.1", "android.hardware.graphics.mapper@3.0", "android.hardware.graphics.mapper@4.0", "libion_exynos-v35", "libc++", "libc", "libm", "libdl", ],
+                },
+        },
+        compile_multilib: "64",
+        prefer: true,
+        soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+        name: "libexynosdisplay-v35",
+        owner: "samsung",
+        strip: {
+                none: true,
+        },
+        target: {
+                android_arm64: {
+                        srcs: ["proprietary/vendor/lib64/libexynosdisplay-v35.so"],
+                        shared_libs: ["liblog", "libcutils", "libhardware", "libhardware_legacy", "libutils", "libsync", "libacryl-v35", "libui", "libion_exynos-v35", "libion", "libexynosgraphicbuffer-v35", "libdrmresource-v35", "libdrm", "libprocessgroup", "libc++", "libc", "libm", "libdl", ],
+                },
+        },
+        compile_multilib: "64",
+        prefer: true,
+        soc_specific: true,
 }
 
 cc_prebuilt_library_shared {
@@ -736,6 +894,24 @@ cc_prebuilt_binary {
 	prefer: true,
 	relative_install_path: "hw",
 	soc_specific: true,
+}
+
+cc_prebuilt_binary {
+        name: "android.hardware.composer.hwc3-service.slsi-v35",
+        owner: "samsung",
+        target: {
+                android_arm64: {
+                        srcs: ["proprietary/vendor/bin/hw/android.hardware.composer.hwc3-service.slsi-v35"],
+                        shared_libs: ["android.hardware.graphics.allocator@2.0", "android.hardware.graphics.composer3-V2-ndk", "android.hardware.graphics.composer@2.1-resources", "android.hardware.graphics.composer@2.2-resources", "android.hardware.graphics.composer@2.4", "libbase", "libbinder", "libbinder_ndk", "libcutils", "libexynosdisplay-v35", "libfmq", "libhardware", "libhardware_legacy", "liblog", "libsync", "libutils", "libc++", "libc", "libm", "libdl", ],
+                },
+        },
+        compile_multilib: "64",
+        strip: {
+                none: true,
+        },
+        prefer: true,
+        relative_install_path: "hw",
+        soc_specific: true,
 }
 
 cc_prebuilt_binary {
